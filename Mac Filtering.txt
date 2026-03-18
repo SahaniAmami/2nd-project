@@ -1,0 +1,209 @@
+SW-01
+
+SW-01(config)#interface range fa0/3-24
+SW-01(config-if-range)#shutdown
+SW-01(config-if-range)#exit
+
+SW-01(config)#interface fa0/1
+SW-01(config-if)#switchport mode access
+SW-01(config-if)#switchport port-security
+SW-01(config-if)#switchport port-security violation restrict
+SW-01(config-if)#switchport port-security  mac-address 0090.2b71.7beb
+SW-01(config-if)#exit
+
+SW-01(config)#interface fa0/2
+SW-01(config-if)#switchport mode access
+SW-01(config-if)#switchport port-security
+SW-01(config-if)#switchport port-security violation restrict
+SW-01(config-if)#switchport port-security  mac-address  0003.e4de.29c1
+SW-01(config-if)#exit
+SW-01(config)#exit
+
+
+SW-02
+
+SW-02(config)#interface range fa0/3-24
+SW-02(config-if-range)#shutdown
+SW-02(config-if-range)#exit
+
+SW-02(config)#interface fa0/1
+SW-02(config-if)#switchport mode access
+SW-02(config-if)#switchport port-security
+SW-02(config-if)#switchport port-security violation restrict
+SW-02(config-if)#switchport port-security mac-address  0001.c9b5.b107
+SW-02(config-if)#exit
+
+SW-02(config)#interface fa0/2
+SW-02(config-if)#switchport mode access
+SW-02(config-if)#switchport port-security
+SW-02(config-if)#switchport port-security violation restrict
+SW-02(config-if)#switchport port-security mac-address  0001.965d.967d
+SW-02(config-if)#exit
+
+SW-05
+
+SW-05(config)#interface range fa0/3-24
+SW-05(config-if-range)#shutdown
+SW-05(config-if-range)#exit
+
+SW-05(config)#interface fa0/1
+SW-05(config-if)#switchport mode access
+SW-05(config-if)#switchport port-security
+SW-05(config-if)#switchport port-security violation restrict
+SW-05(config-if)#switchport port-security mac-address 0001.9723.5b56
+SW-05(config-if)#exit
+
+SW-05(config)#interface fa0/2
+SW-05(config-if)#switchport mode access
+SW-05(config-if)#switchport port-security
+SW-05(config-if)#switchport port-security violation restrict
+SW-05(config-if)#switchport port-security mac-address 00d0.5815.1059
+SW-05(config-if)#exit
+
+SW-06
+
+SW-06(config)#interface range fa0/3-24
+SW-06(config-if-range)#shutdown
+SW-06(config-if-range)#exit
+
+SW-06(config)#interface fa0/1
+SW-06(config-if)#switchport mode access
+SW-06(config-if)#switchport port-security
+SW-06(config-if)#switchport port-security violation restrict
+SW-06(config-if)#switchport port-security mac-address  0060.4707.a252
+SW-06(config-if)#exit
+
+SW-06(config)#interface fa0/2
+SW-06(config-if)#switchport mode access
+SW-06(config-if)#switchport port-security
+SW-06(config-if)#switchport port-security violation restrict
+SW-06(config-if)#switchport port-security mac-address 000c.cf65.1c38
+SW-06(config-if)#exit
+
+SW-07
+
+SW-07(config)#interface range fa0/3-24
+SW-07(config-if-range)#shutdown
+SW-07(config-if-range)#exit
+
+SW-07(config)#interface fa0/1
+SW-07(config-if)#switchport mode access
+SW-07(config-if)#switchport port-security
+SW-07(config-if)#switchport port-security violation restrict
+SW-07(config-if)#switchport port-security mac-address 00e0.f931.9527
+SW-07(config-if)#exit
+
+SW-07(config)#interface fa0/2
+SW-07(config-if)#switchport mode access
+SW-07(config-if)#switchport port-security
+SW-07(config-if)#switchport port-security violation restrict
+SW-07(config-if)#switchport port-security mac-address 0005.5ead.15ec
+SW-07(config-if)#exit
+
+SW-08
+
+SW-08(config)#interface range fa0/3-24
+SW-08(config-if-range)#shutdown
+SW-08(config-if-range)#exit
+
+SW-08(config)#interface fa0/1
+SW-08(config-if)#switchport mode access
+SW-08(config-if)#switchport port-security
+SW-08(config-if)#switchport port-security violation restrict
+SW-08(config-if)#switchport port-security mac-address 0060.3e74.36d6
+SW-08(config-if)#exit
+
+SW-08(config)#interface fa0/2
+SW-08(config-if)#switchport mode access
+SW-08(config-if)#switchport port-security
+SW-08(config-if)#switchport port-security violation restrict
+SW-08(config-if)#switchport port-security mac-address 0040.0be9.8987
+SW-08(config-if)#exit
+
+SW-09
+
+SW-09(config)#interface range fa0/3-24
+SW-09(config-if-range)#shutdown
+SW-09(config-if-range)#exit
+
+SW-09(config)#interface fa0/1
+SW-09(config-if)#switchport mode access
+SW-09(config-if)#switchport port-security
+SW-09(config-if)#switchport port-security violation restrict
+SW-09(config-if)#switchport port-security mac-address  0090.21dd.1b38
+SW-09(config-if)#exit
+
+SW-09(config)#interface fa0/2
+SW-09(config-if)#switchport mode access
+SW-09(config-if)#switchport port-security
+SW-09(config-if)#switchport port-security violation restrict
+SW-09(config-if)#switchport port-security mac-address 0001.c750.08ec
+SW-09(config-if)#exit
+
+SW-10
+
+SW-10(config)#interface range fa0/3-24
+SW-10(config-if-range)#shutdown
+SW-10(config-if-range)#exit
+
+SW-10(config)#interface fa0/1
+SW-10(config-if)#switchport mode access
+SW-10(config-if)#switchport port-security
+SW-10(config-if)#switchport port-security violation restrict
+SW-10(config-if)#switchport port-security mac-address 00d0.d305.4c5d
+SW-10(config-if)#exit
+
+SW-10(config)#interface fa0/2
+SW-10(config-if)#switchport mode access
+SW-10(config-if)#switchport port-security
+SW-10(config-if)#switchport port-security violation restrict
+SW-10(config-if)#switchport port-security mac-address 000c.8538.b36b
+SW-10(config-if)#exit
+
+SW-04
+
+SW-04(config)#interface range fa0/16-24
+SW-04(config-if-range)#shutdown
+SW-04(config-if-range)#exit
+
+SW-04(config)#interface fa0/1
+SW-04(config-if)#switchport mode access
+SW-04(config-if)#switchport port-security
+SW-04(config-if)#switchport port-security violation restrict
+SW-04(config-if)#switchport port-security mac-address 0090.2be1.47b0
+SW-04(config-if)#exit
+
+SW-04(config)#interface fa0/2
+SW-04(config-if)#switchport mode access
+SW-04(config-if)#switchport port-security
+SW-04(config-if)#switchport port-security violation restrict
+SW-04(config-if)#switchport port-security mac-address 0060.2f2a.3d2d
+SW-04(config-if)#exit
+
+SW-04(config)#interface fa0/6
+SW-04(config-if)#switchport mode access
+SW-04(config-if)#switchport port-security
+SW-04(config-if)#switchport port-security violation restrict
+SW-04(config-if)#switchport port-security mac-address 00d0.d3bc.c405
+SW-04(config-if)#exit
+
+SW-04(config)#interface fa0/7
+SW-04(config-if)#switchport mode access
+SW-04(config-if)#switchport port-security
+SW-04(config-if)#switchport port-security violation restrict
+SW-04(config-if)#switchport port-security mac-address 0001.c916.b2d2
+SW-04(config-if)#exit
+
+SW-04(config)#interface fa0/11
+SW-04(config-if)#switchport mode access
+SW-04(config-if)#switchport port-security
+SW-04(config-if)#switchport port-security violation restrict
+SW-04(config-if)#switchport port-security mac-address 00d0.bc6e.11ba
+SW-04(config-if)#exit
+
+SW-04(config)#interface fa0/12
+SW-04(config-if)#switchport mode access
+SW-04(config-if)#switchport port-security
+SW-04(config-if)#switchport port-security violation restrict
+SW-04(config-if)#switchport port-security mac-address 00e0.f9b8.d16c
+SW-04(config-if)#exit

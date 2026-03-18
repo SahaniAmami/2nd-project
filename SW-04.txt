@@ -1,0 +1,32 @@
+Switch>enable
+Switch#configure terminal
+Switch(config)#hostname SW-04
+
+SW-04(config)#vlan 2
+SW-04(config-vlan)#name LAB-01
+SW-04(config-vlan)#exit
+SW-04(config)#interface range fa0/1-5
+SW-04(config-if-range)#switchport mode access
+SW-04(config-if-range)#switchport access vlan 2
+
+SW-04(config-if-range)#exit
+SW-04(config)#vlan 3
+SW-04(config-vlan)#name LAB-02
+SW-04(config-vlan)#exit
+SW-04(config)#interface range fa0/6-10
+SW-04(config-if-range)#switchport mode access
+SW-04(config-if-range)#switchport access vlan 3
+SW-04(config-if-range)#exit
+
+SW-04(config)#vlan 4
+SW-04(config-vlan)#name LAB-03
+SW-04(config-vlan)#exit
+SW-04(config)#interface range fa0/11-15
+SW-04(config-if-range)#switchport mode access
+SW-04(config-if-range)#switchport access vlan 4
+SW-04(config-if-range)#exit
+
+SW-04(config)#interface gigabitEthernet0/1
+SW-04(config-if)#switchport mode trunk
+SW-04(config-if)#switchport trunk allowed vlan 2,3,4
+SW-04(config-if)#exit

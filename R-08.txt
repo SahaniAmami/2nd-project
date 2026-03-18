@@ -1,0 +1,115 @@
+Router>enable
+Router#configure terminal
+Router(config)#hostname R-08
+
+R-08(config)#interface GigabitEthernet0/0/0
+R-08(config-if)#description SW-11 Link
+R-08(config-if)#ip helper-address 172.16.0.3
+R-08(config-if)#ip address 172.16.2.254 255.255.255.0
+R-08(config-if)#no shutdown
+R-08(config-if)#exit
+
+R-08(config)#interface serial0/1/0
+R-08(config-if)#description R-07 Link
+R-08(config-if)#ip address 172.16.7.169 255.255.255.252
+R-08(config-if)#no shutdown
+R-08(config-if)#exit
+
+R-08(config)#router rip
+R-08(config-router)#version 2
+R-08(config-router)#passive-interface gig0/0/0
+R-08(config-router)#network 172.16.2.0
+R-08(config-router)#network 172.16.7.168
+R-08(config-router)#no auto-summary
+R-08(config-router)#exit
+
+R-08(config)#ip route 172.16.7.144 255.255.255.252 172.16.7.170 121
+R-08(config)#ip route 172.16.3.0   255.255.255.0   172.16.7.170 121
+R-08(config)#ip route 172.16.7.96  255.255.255.224 172.16.7.170 121 
+R-08(config)#ip route 172.16.7.128 255.255.255.240 172.16.7.170 121
+R-08(config)#ip route 172.16.7.148 255.255.255.252 172.16.7.170 121
+R-08(config)#ip route 172.16.7.64  255.255.255.224 172.16.7.170 121
+R-08(config)#ip route 172.16.6.0   255.255.255.128 172.16.7.170 121
+R-08(config)#ip route 172.16.7.0   255.255.255.192 172.16.7.170 121
+R-08(config)#ip route 172.16.7.152 255.255.255.252 172.16.7.170 121
+R-08(config)#ip route 172.16.7.156 255.255.255.252 172.16.7.170 121
+R-08(config)#ip route 172.16.5.0   255.255.255.0   172.16.7.170 121
+R-08(config)#ip route 172.16.4.0   255.255.255.0   172.16.7.170 121
+R-08(config)#ip route 172.16.7.164 255.255.255.252 172.16.7.170 121
+R-08(config)#ip route 172.16.6.192 255.255.255.192 172.16.7.170 121
+R-08(config)#ip route 172.16.6.128 255.255.255.192 172.16.7.170 121
+R-08(config)#ip route 172.16.7.160 255.255.255.252 172.16.7.170 121
+R-08(config)#ip route 172.16.1.0   255.255.255.0   172.16.7.170 121
+R-08(config)#ip route 172.16.0.0   255.255.255.0   172.16.7.170 121
+R-08(config)#exit
+
+R-08(config)#interface gig0/0/0
+R-08(config-if)#description SW-11 Link
+R-08(config-if)#ipv6 address 2001:CAD:ABCE:3::1/64
+R-08(config-if)#no shut 
+R-08(config-if)#exit
+
+R-08(config)#interface serial0/1/0
+R-08(config-if)#description R-07 Link
+R-08(config-if)#ipv6 address 2001:CAD:ABCE:2::2/64
+R-08(config-if)#no shut 
+R-08(config-if)#exit
+
+R-08(config)#ipv6 route 2001:CAD:ABCD:A::/64  2001:CAD:ABCE:2::1
+R-08(config)#ipv6 route 2001:CAD:ABCD::/64    2001:CAD:ABCE:2::1
+R-08(config)#ipv6 route 2001:CAD:ABCD:1::/64  2001:CAD:ABCE:2::1
+R-08(config)#ipv6 route 2001:CAD:ABCD:C::/64  2001:CAD:ABCE:2::1
+R-08(config)#ipv6 route 2001:CAD:ABCD:2::/64  2001:CAD:ABCE:2::1
+R-08(config)#ipv6 route 2001:CAD:ABCD:D::/64  2001:CAD:ABCE:2::1
+R-08(config)#ipv6 route 2001:CAD:ABCD:E::/64  2001:CAD:ABCE:2::1
+R-08(config)#ipv6 route 2001:CAD:ABCD:6::/64  2001:CAD:ABCE:2::1
+R-08(config)#ipv6 route 2001:CAD:ABCD:7::/64  2001:CAD:ABCE:2::1
+R-08(config)#ipv6 route 2001:CAD:ABCE::/64    2001:CAD:ABCE:2::1
+R-08(config)#ipv6 route 2001:CAD:ABCE:1::/64  2001:CAD:ABCE:2::1
+R-08(config)#ipv6 route 2001:CAD:ABCD:3::/64  2001:CAD:ABCE:2::1
+R-08(config)#ipv6 route 2001:CAD:ABCD:4::/64  2001:CAD:ABCE:2::1
+R-08(config)#ipv6 route 2001:CAD:ABCD:5::/64  2001:CAD:ABCE:2::1
+R-08(config)#ipv6 route 2001:CAD:ABCD:B::/64  2001:CAD:ABCE:2::1
+R-08(config)#ipv6 route 2001:CAD:ABCD:F::/64  2001:CAD:ABCE:2::1
+R-08(config)#ipv6 route 2001:CAD:ABCD:8::/64  2001:CAD:ABCE:2::1
+R-08(config)#ipv6 route 2001:CAD:ABCD:9::/64  2001:CAD:ABCE:2::1
+R-08(config)#exit
+
+R-08#clock set 17:36:59 27 December 2025
+R-08(config)#banner motd *
+Enter TEXT message.  End with the character '*'.
+#####################################################################
+This is Secure area.Please Enter your Athentication.
+##################################################################### *
+
+R-08(config)#
+R-08(config)#enable secret SAhani@2024.lk
+R-08(config)#
+R-08(config)#service password-encryption 
+R-08(config)#security password min-length 8
+R-08(config)#
+R-08(config)#line console 0
+R-08(config-line)#password sAhanI@2024.lk
+R-08(config-line)#exec-timeout 10
+R-08(config-line)#login
+R-08(config-line)#exit
+R-08(config)#
+R-08(config)#login block-for 900 attempts 3 within 60
+R-08(config)#
+R-08(config)#username Admin  secret sahani@slTsc.lk 
+R-08(config)#ip domain-name sltsc.lk 
+R-08(config)#ip ssh version 2
+R-08(config)#crypto key generate rsa
+How many bits in the modulus [512]: 2048
+
+R-08(config)#line vty 0
+R-08(config-line)#login local
+R-08(config-line)#transport input ssh
+R-08(config-line)#exec-timeout 10
+R-08(config-line)#exit
+R-08(config)#exit
+
+R-08#copy running-config startup-config
+Destination filename [startup-config]? 
+R-08#copy startup-config tftp:
+Address or name of remote host []? 172.16.0.2

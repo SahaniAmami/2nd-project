@@ -1,0 +1,141 @@
+Router>enable
+Router#configure terminal
+Router(config)#hostname R-02
+
+R-02(config)#interface serial0/1/0
+R-02(config-if)#description R-01 Link
+R-02(config-if)#clock rate 64000
+R-02(config-if)#ip address 172.16.7.146 255.255.255.252
+R-02(config-if)#no shutdown
+R-02(config-if)#exit
+
+R-02(config-if)#exit
+R-02(config)#interface serial0/1/1
+R-02(config-if)#description R-03 Link
+R-02(config-if)#clock rate 64000
+R-02(config-if)#ip address 172.16.7.150 255.255.255.252
+R-02(config-if)#no shutdown
+R-02(config-if)#exit
+
+R-02(config)#interface serial0/2/0
+R-02(config-if)#description R-04 Link
+R-02(config-if)#ip address 172.16.7.153 255.255.255.252
+R-02(config-if)#no shutdown
+R-02(config-if)#exit
+
+R-02(config)#interface gigabitEthernet0/0/0
+R-02(config-if)#description SW-03 Link
+R-02(config-if)#ip helper-address 172.16.0.3
+R-02(config-if)#ip address 172.16.7.142 255.255.255.240
+R-02(config-if)#no shutdown
+R-02(config-if)#exit
+
+R-02(config)#router rip
+R-02(config-router)#version 2
+R-02(config-router)#passive-interface gigabitethernet0/0/0
+R-02(config-router)#network 172.16.7.128
+R-02(config-router)#network 172.16.7.144
+R-02(config-router)#network 172.16.7.148
+R-02(config-router)#network 172.16.7.152
+R-02(config-router)#no auto-summary
+R-02(config-router)#exit
+
+R-02(config)#ip route 172.16.3.0   255.255.255.0   172.16.7.145 121
+R-02(config)#ip route 172.16.7.96  255.255.255.224 172.16.7.145 121 
+R-02(config)#ip route 172.16.7.64  255.255.255.224 172.16.7.149 121 
+R-02(config)#ip route 172.16.6.0   255.255.255.128 172.16.7.149 121
+R-02(config)#ip route 172.16.7.0   255.255.255.192 172.16.7.149 121
+R-02(config)#ip route 172.16.7.156 255.255.255.252 172.16.7.154 121
+R-02(config)#ip route 172.16.5.0   255.255.255.0   172.16.7.154 121
+R-02(config)#ip route 172.16.4.0   255.255.255.0   172.16.7.154 121
+R-02(config)#ip route 172.16.7.164 255.255.255.252 172.16.7.154 121
+R-02(config)#ip route 172.16.6.192 255.255.255.192 172.16.7.154 121
+R-02(config)#ip route 172.16.6.128 255.255.255.192 172.16.7.154 121
+R-02(config)#ip route 172.16.7.160 255.255.255.252 172.16.7.154 121
+R-02(config)#ip route 172.16.1.0   255.255.255.0   172.16.7.154 121
+R-02(config)#ip route 172.16.0.0   255.255.255.0   172.16.7.154 121
+R-02(config)#ip route 172.16.7.168 255.255.255.252 172.16.7.154 121
+R-02(config)#ip route 172.16.2.0   255.255.255.0   172.16.7.154 121
+R-02(config)#exit
+
+R-02(config)#interface gig0/0/0
+R-02(config-if)#description SW-03 Link
+R-02(config-if)#ipv6 address 2001:CAD:ABCD:2::1/64 
+R-02(config-if)#no shut
+R-02(config-if)#exit
+
+R-02(config)#interface serial0/1/0
+R-02(config-if)#description R-01 Link
+R-02(config-if)#clock rate 64000
+R-02(config-if)#ipv6 address  2001:CAD:ABCD:A::1/64
+R-02(config-if)#no shut
+R-02(config-if)#exit
+
+R-02(config)#interface serial0/1/1
+R-02(config-if)#description R-03 Link
+R-02(config-if)#clock rate 64000
+R-02(config-if)#ipv6 address  2001:CAD:ABCD:B::1/64
+R-02(config-if)#no shut
+R-02(config-if)#exit
+
+R-02(config)#interface serial0/2/0
+R-02(config-if)#description R-04 Link
+R-02(config-if)#ipv6 address  2001:CAD:ABCD:C::2/64
+R-02(config-if)#no shut
+R-02(config-if)#exit
+
+R-02(config)#ipv6 route 2001:CAD:ABCD::/64    2001:CAD:ABCE:A::2
+R-02(config)#ipv6 route 2001:CAD:ABCD:1::/64  2001:CAD:ABCE:A::2
+R-02(config)#ipv6 route 2001:CAD:ABCD:D::/64  2001:CAD:ABCE:C::2
+R-02(config)#ipv6 route 2001:CAD:ABCD:E::/64  2001:CAD:ABCE:C::2
+R-02(config)#ipv6 route 2001:CAD:ABCD:6::/64  2001:CAD:ABCE:C::2
+R-02(config)#ipv6 route 2001:CAD:ABCD:7::/64  2001:CAD:ABCE:C::2
+R-02(config)#ipv6 route 2001:CAD:ABCE::/64    2001:CAD:ABCE:C::2
+R-02(config)#ipv6 route 2001:CAD:ABCE:1::/64  2001:CAD:ABCE:C::2
+R-02(config)#ipv6 route 2001:CAD:ABCD:3::/64  2001:CAD:ABCE:B::2
+R-02(config)#ipv6 route 2001:CAD:ABCD:4::/64  2001:CAD:ABCE:B::2
+R-02(config)#ipv6 route 2001:CAD:ABCD:5::/64  2001:CAD:ABCE:B::2
+R-02(config)#ipv6 route 2001:CAD:ABCD:F::/64  2001:CAD:ABCE:2::1
+R-02(config)#ipv6 route 2001:CAD:ABCD:8::/64  2001:CAD:ABCE:2::1
+R-02(config)#ipv6 route 2001:CAD:ABCD:9::/64  2001:CAD:ABCE:2::1
+R-02(config)#ipv6 route 2001:CAD:ABCE:2::/64  2001:CAD:ABCE:2::1
+R-02(config)#ipv6 route 2001:CAD:ABCE:3::/64  2001:CAD:ABCE:2::1
+R-02(config)#exit
+
+R-02#clock set 17:23:59 27 December 2025
+R-02(config)#banner motd *
+#####################################################################
+This is Secure area.Please Enter your Athentication.
+##################################################################### *
+
+
+R-02(config)#enable secret SAhani@2024.lk
+
+R-02(config)#service password-encryption 
+R-02(config)#security password min-length 8
+
+R-02(config)#line console 0
+R-02(config-line)#password sAhanI@2024.lk
+R-02(config-line)#exec-timeout 10
+R-02(config-line)#login
+R-02(config-line)#exit
+
+R-02(config)#login block-for 900 attempts 3 within 60
+R-02(config)#
+R-02(config)#username Admin  secret sahani@slTsc.lk 
+R-02(config)#ip domain-name sltsc.lk 
+R-02(config)#ip ssh version 2
+R-02(config)#crypto key generate rsa
+
+How many bits in the modulus [512]: 2048
+
+R-02(config)#line vty 0
+R-02(config-line)#login local
+R-02(config-line)#transport input ssh
+R-02(config-line)#exec-timeout 10
+R-02(config-line)#exit
+R-02(config)#exit
+
+R-02#copy running-config startup-config
+R-02#copy startup-config tftp:
+Address or name of remote host []? 172.16.0.2
